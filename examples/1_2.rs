@@ -8,21 +8,21 @@ use anyhow::Result;
 
 const DATA_PATH: &str = "data/1_1_input.txt";
 
-fn read(path: &str) -> Result<impl Iterator<Item = Result<i32>>> {
+fn read(path: &str) -> Result<impl Iterator<Item = Result<u32>>> {
     let file = File::open(path)?;
     let reader = BufReader::new(file);
 
-    Ok(reader.lines().map(|v| Ok(v?.parse::<i32>()?)))
+    Ok(reader.lines().map(|v| Ok(v?.parse()?)))
 }
 
-fn solve(values: impl Iterator<Item = Result<i32>>) -> Result<i32> {
-    let mut map: HashMap<i32, i32> = HashMap::new();
+fn solve(values: impl Iterator<Item = Result<u32>>) -> Result<u64> {
+    let mut map: HashMap<_, usize> = HashMap::new();
 
     for v in values {
-        map.entry(v?).and_modify(|c| *c += 1).or_insert(0);
+        *map.entry(v?).or_default() += 1;
     }
 
-    let mut res: BinaryHeap<(i32, i32)> = BinaryHeap::with_capacity(4);
+    let mut res: BinaryHeap<_> = BinaryHeap::with_capacity(4);
 
     for (v, c) in map {
         res.push((c, v));
@@ -31,7 +31,7 @@ fn solve(values: impl Iterator<Item = Result<i32>>) -> Result<i32> {
         }
     }
 
-    Ok(res.iter().fold(1, |acc, (_, v)| acc * v))
+    Ok(res.iter().map(|&(_, v)| u64::from(v)).product())
 }
 
 fn main() -> Result<()> {

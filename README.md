@@ -8,7 +8,6 @@ This repository contains my solutions for **[Advent of Code 2026](https://advent
   cargo run -r --example {day}_{part 1/2}
   ```
 
-(replace `{x}` with the day number)
 Often solution expects `{day}_{part 1/2}_input.txt` under gitignored ./data folder.
 
 **Disclaimer:** Most solutions are written to be correct and decently optimal. Performance and elegance vary by day))

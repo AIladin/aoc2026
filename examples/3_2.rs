@@ -5,6 +5,7 @@ use anyhow::Result;
 type Loc = (usize, usize);
 
 struct Field {
+    #[allow(dead_code)]
     size: usize, // assume all inputs are square
     payload: HashSet<Loc>,
 }
